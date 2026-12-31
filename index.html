@@ -2,16 +2,16 @@
 <html lang="hi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#05070e" />
-    <title>नया साल 2027 — प्रत्यक्षा के लिए</title>
+    <title>नया साल 2027 — प्रत्यक्षा</title>
     <style>
       :root {
-        --bg: #05070e;
-        --bg2: #0d1224;
-        --card: rgba(17, 24, 42, 0.86);
+        --bg: #04050a;
+        --bg2: #0c1020;
+        --card: rgba(15, 20, 36, 0.88);
         --gold: #f5c96b;
-        --gold-deep: #d49b38;
+        --gold-soft: rgba(245, 201, 107, 0.14);
         --text: #f8fafc;
         --muted: #cbd5e1;
         --line: rgba(245, 201, 107, 0.28);
@@ -21,31 +21,35 @@
         box-sizing: border-box;
         margin: 0;
         padding: 0;
+        -webkit-tap-highlight-color: transparent;
       }
 
       body {
         min-height: 100vh;
+        min-height: 100dvh;
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
         color: var(--text);
         background:
-          radial-gradient(circle at 20% 15%, rgba(245, 201, 107, 0.14), transparent 42%),
-          radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.1), transparent 45%),
-          linear-gradient(160deg, var(--bg), var(--bg2));
+          radial-gradient(circle at 18% 15%, rgba(245, 201, 107, 0.14), transparent 44%),
+          radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.08), transparent 46%),
+          linear-gradient(165deg, var(--bg), var(--bg2));
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 18px 14px;
+        padding: 20px 16px;
         overflow-x: hidden;
+        cursor: pointer;
+        user-select: none;
       }
 
       .stage {
         width: 100%;
-        max-width: 480px;
+        max-width: 460px;
         position: relative;
         z-index: 2;
       }
 
-      .progress-wrap {
+      .dots {
         display: flex;
         justify-content: center;
         gap: 8px;
@@ -53,8 +57,8 @@
       }
 
       .dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.18);
         transition: all 0.35s ease;
@@ -63,34 +67,34 @@
       .dot.active {
         width: 26px;
         background: var(--gold);
-        box-shadow: 0 0 12px rgba(245, 201, 107, 0.55);
+        box-shadow: 0 0 12px rgba(245, 201, 107, 0.6);
       }
 
       .dot.done {
-        background: rgba(245, 201, 107, 0.55);
+        background: rgba(245, 201, 107, 0.5);
       }
 
       .page {
         display: none;
         background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 26px;
-        padding: 28px 22px;
+        border-radius: 28px;
+        padding: 32px 24px;
         text-align: center;
-        box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 30px 75px -26px rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
       }
 
       .page.active {
         display: block;
-        animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      @keyframes fadeUp {
+      @keyframes rise {
         from {
           opacity: 0;
-          transform: translateY(20px) scale(0.97);
+          transform: translateY(22px) scale(0.97);
         }
         to {
           opacity: 1;
@@ -98,82 +102,58 @@
         }
       }
 
-      .badge {
-        display: inline-block;
-        padding: 5px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: rgba(245, 201, 107, 0.08);
-        color: var(--gold);
-        font-size: 0.76rem;
+      .eyebrow {
+        font-size: 0.78rem;
         font-weight: 700;
-        letter-spacing: 0.05em;
-        margin-bottom: 16px;
+        letter-spacing: 0.08em;
+        color: var(--gold);
+        margin-bottom: 14px;
+        opacity: 0.95;
       }
 
       h1 {
-        font-size: clamp(1.45rem, 5vw, 1.9rem);
-        line-height: 1.35;
+        font-size: clamp(1.5rem, 5.2vw, 2rem);
+        line-height: 1.38;
         font-weight: 800;
         margin-bottom: 12px;
       }
 
-      .gold-text {
+      .gold {
         color: var(--gold);
       }
 
       p {
         color: var(--muted);
         font-size: 0.98rem;
-        line-height: 1.8;
-        margin-bottom: 16px;
+        line-height: 1.82;
+        margin-bottom: 14px;
       }
 
-      .tab-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+      .tap-hint {
         margin-top: 22px;
+        font-size: 0.78rem;
+        color: rgba(245, 201, 107, 0.78);
+        letter-spacing: 0.04em;
+        animation: pulse 1.8s ease-in-out infinite;
       }
 
-      .btn {
-        width: 100%;
-        padding: 14px 16px;
-        border-radius: 16px;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text);
-        font-size: 0.98rem;
-        font-weight: 800;
-        cursor: pointer;
-        transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+      @keyframes pulse {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
       }
 
-      .btn:hover,
-      .btn:active {
-        transform: scale(0.97);
-      }
-
-      .btn-gold {
-        border: none;
-        color: #0b0f1a;
-        background: linear-gradient(135deg, #fde68a, var(--gold), var(--gold-deep));
-        box-shadow: 0 10px 26px -10px rgba(245, 201, 107, 0.65);
-      }
-
-      /* Gift Box Visual */
+      /* Gift Box */
       .gift-wrap {
         width: 118px;
         height: 118px;
-        margin: 18px auto 22px;
+        margin: 22px auto 12px;
         position: relative;
-        cursor: pointer;
-        animation: floatBox 2.6s ease-in-out infinite;
+        animation: floatBox 2.5s ease-in-out infinite;
       }
 
       @keyframes floatBox {
         0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-8px); }
+        50% { transform: translateY(-9px); }
       }
 
       .gift-lid {
@@ -183,9 +163,9 @@
         right: 6px;
         height: 28px;
         border-radius: 8px;
-        background: linear-gradient(135deg, #f5c96b, #c88d2c);
+        background: linear-gradient(135deg, #fde68a, #c88d2c);
         z-index: 2;
-        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
       }
 
       .gift-box {
@@ -199,7 +179,7 @@
         border: 2px solid var(--gold);
       }
 
-      .gift-ribbon-v {
+      .ribbon {
         position: absolute;
         top: 0;
         bottom: 0;
@@ -210,17 +190,16 @@
       }
 
       .gift-wrap.open .gift-lid {
-        transform: translateY(-48px) rotate(-14deg);
+        transform: translateY(-54px) rotate(-14deg);
         opacity: 0;
       }
 
-      /* Envelope Visual */
+      /* Envelope */
       .env-wrap {
-        width: 150px;
-        height: 102px;
-        margin: 20px auto 24px;
+        width: 156px;
+        height: 106px;
+        margin: 24px auto 12px;
         position: relative;
-        cursor: pointer;
       }
 
       .env-body {
@@ -237,7 +216,7 @@
         top: 0;
         left: 0;
         right: 0;
-        height: 54px;
+        height: 56px;
         background: linear-gradient(135deg, #27344f, #111827);
         border-bottom: 2px solid var(--gold);
         clip-path: polygon(0 0, 100% 0, 50% 100%);
@@ -251,15 +230,15 @@
         left: 16px;
         right: 16px;
         bottom: 10px;
-        height: 70px;
+        height: 72px;
         border-radius: 8px;
-        background: rgba(245, 201, 107, 0.16);
-        border: 1px solid rgba(245, 201, 107, 0.5);
+        background: var(--gold-soft);
+        border: 1px solid rgba(245, 201, 107, 0.55);
         display: flex;
         align-items: center;
         justify-content: center;
         color: var(--gold);
-        font-size: 0.85rem;
+        font-size: 0.88rem;
         font-weight: 700;
         transition: transform 0.75s ease;
         z-index: 2;
@@ -270,39 +249,38 @@
       }
 
       .env-wrap.open .env-paper {
-        transform: translateY(-28px);
+        transform: translateY(-30px);
       }
 
-      /* Letter Content */
-      .letter-align {
+      /* Letter */
+      .letter {
         text-align: left;
       }
 
       .letter-head {
-        font-size: 1.25rem;
+        font-size: 1.24rem;
         font-weight: 800;
         color: var(--gold);
         margin-bottom: 14px;
       }
 
-      .highlight-box {
+      .highlight {
         margin: 18px 0;
         padding: 15px 16px;
         border-radius: 16px;
         border-left: 4px solid var(--gold);
-        background: rgba(245, 201, 107, 0.09);
+        background: var(--gold-soft);
         color: #fef3c7;
-        font-size: 1rem;
         font-weight: 700;
-        line-height: 1.75;
+        line-height: 1.78;
       }
 
       .sign {
         margin-top: 18px;
+        text-align: right;
         color: var(--gold);
         font-weight: 800;
-        font-size: 1rem;
-        text-align: right;
+        font-size: 1.02rem;
       }
 
       .confetti {
@@ -334,82 +312,66 @@
     <div class="confetti" id="confetti"></div>
 
     <main class="stage">
-      <div class="progress-wrap" id="dots" aria-hidden="true"></div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
 
-      <!-- पेज 1: दो टैब (बिना पासवर्ड) -->
-      <section class="page active" data-step="0">
-        <span class="badge">✨ नया साल 2027</span>
-        <h1>एक ख़ास सरप्राइज़ <span class="gold-text">तुम्हारे लिए</span></h1>
-        <p>शुरू करने के लिए नीचे किसी भी एक टैब पर टैप करो।</p>
-        <div class="tab-grid">
-          <button type="button" class="btn btn-gold" onclick="goStep(1)">न्यू ईयर 2027</button>
-          <button type="button" class="btn" onclick="goStep(1)">प्रत्यक्षा</button>
+      <!-- 1. Start -->
+      <section class="page active">
+        <div class="eyebrow">✨ नया साल 2027</div>
+        <h1><span class="gold">प्रत्यक्षा</span>, एक छोटा सा सरप्राइज़</h1>
+        <p>आगे बढ़ने के लिए स्क्रीन पर कहीं भी बस हल्का सा टैप करो।</p>
+        <div class="tap-hint">स्क्रीन पर टैप करो ✦</div>
+      </section>
+
+      <!-- 2. Gift Box -->
+      <section class="page">
+        <div class="eyebrow">थोड़ा इंतज़ार</div>
+        <h1>इसके अंदर कुछ ख़ास है</h1>
+        <div class="gift-wrap" id="giftBox">
+          <div class="gift-lid"><div class="ribbon"></div></div>
+          <div class="gift-box"><div class="ribbon"></div></div>
         </div>
+        <div class="tap-hint">खोलने के लिए टैप करो ✦</div>
       </section>
 
-      <!-- पेज 2: गिफ्ट बॉक्स -->
-      <section class="page" data-step="1">
-        <span class="badge">स्टेप 2 / 6</span>
-        <h1>थोड़ा सब्र रखो...</h1>
-        <p>इस गिफ्ट बॉक्स के अंदर कुछ खास रखा है। खोलने के लिए बॉक्स पर टैप करो।</p>
-        <div class="gift-wrap" id="giftBox" onclick="openGift()">
-          <div class="gift-lid"><div class="gift-ribbon-v"></div></div>
-          <div class="gift-box"><div class="gift-ribbon-v"></div></div>
-        </div>
-        <button type="button" class="btn btn-gold" onclick="openGift()">गिफ्ट खोलो</button>
+      <!-- 3. Suspense -->
+      <section class="page">
+        <div class="eyebrow">बस एक पल और</div>
+        <h1>साल बदल रहा है...</h1>
+        <p>दिन बदल रहे हैं, वक़्त बदल रहा है, लेकिन कुछ रिश्ते और बातें हमेशा दिल के सबसे क़रीब रहती हैं।</p>
+        <div class="tap-hint">आगे देखने के लिए टैप करो ✦</div>
       </section>
 
-      <!-- पेज 3: सस्पेंस / टीज़र -->
-      <section class="page" data-step="2">
-        <span class="badge">स्टेप 3 / 6</span>
-        <h1>बस एक मिनट और...</h1>
-        <p>साल बदल रहा है, दिन बदल रहे हैं... लेकिन कुछ रिश्ते और बातें हमेशा दिल के सबसे क़रीब रहती हैं।</p>
-        <button type="button" class="btn btn-gold" onclick="goStep(3)">आगे देखो →</button>
-      </section>
-
-      <!-- पेज 4: लेटर लिफ़ाफ़ा -->
-      <section class="page" data-step="3">
-        <span class="badge">स्टेप 4 / 6</span>
-        <h1>एक लेटर तुम्हारे नाम</h1>
-        <p>नीचे बने लिफ़ाफ़े को धीरे से खोलने के लिए टैप करो।</p>
-        <div class="env-wrap" id="envBox" onclick="openEnvelope()">
+      <!-- 4. Envelope -->
+      <section class="page">
+        <div class="eyebrow">एक लेटर</div>
+        <h1>सिर्फ़ तुम्हारे नाम</h1>
+        <div class="env-wrap" id="envBox">
           <div class="env-flap"></div>
           <div class="env-body">
             <div class="env-paper">मेरी प्यारी बहन</div>
           </div>
         </div>
-        <button type="button" class="btn btn-gold" onclick="openEnvelope()">लेटर खोलो</button>
+        <div class="tap-hint">लिफ़ाफ़ा खोलने के लिए टैप करो ✦</div>
       </section>
 
-      <!-- पेज 5: लेटर का पहला हिस्सा -->
-      <section class="page letter-align" data-step="4">
-        <span class="badge">स्टेप 5 / 6</span>
+      <!-- 5. Full Letter -->
+      <section class="page letter">
+        <div class="eyebrow" style="text-align:center;">✨ हैप्पी न्यू ईयर 2027</div>
         <div class="letter-head">मेरी प्यारी बहन प्रत्यक्षा,</div>
         <p>
-          नए साल की दिल से ढेर सारी शुभकामनाएँ। नया साल आ गया है, और सबसे पहले जिस चेहरे को याद किया, वो तुम्हारा ही था।
+          नए साल की दिल से ढेर सारी शुभकामनाएँ। नया साल आ गया है, और सबसे पहले जिसे याद किया, वो तुम ही थीं।
         </p>
         <p>
-          ज़िंदगी में कितनी भी भाग-दौड़ हो, तुम्हारा साथ और तुम्हारा अपनापन हर किसी को नहीं मिलता। तुम सच में बहुत ख़ास हो।
+          ज़िंदगी में कितनी भी भीड़ हो, तुम्हारा साथ और तुम्हारा अपनापन हर किसी को नहीं मिलता। तुम सच में बहुत ख़ास हो।
         </p>
-        <button type="button" class="btn btn-gold" onclick="goStep(5)">आख़िरी पन्ना खोलो →</button>
-      </section>
-
-      <!-- पेज 6: मुख्य लाइन + दुआएँ -->
-      <section class="page letter-align" data-step="5">
-        <span class="badge">✨ हैप्पी न्यू ईयर 2027</span>
-        <div class="highlight-box">
+        <div class="highlight">
           2027 में और कुछ हो, सब बदल जाए, लेकिन हम कभी ना बदलेंगे — हमेशा वैसे ही रहेंगे।
         </div>
         <p>
           मेरी बस यही दुआ है कि आने वाला साल तुम्हारी ज़िंदगी में ढेर सारी खुशियाँ, सुकून और कामयाबी लेकर आए। तुम्हारे चेहरे की ये मुस्कान कभी कम न हो।
         </p>
-        <p>
-          नए साल की बहुत-बहुत बधाई।
-        </p>
         <div class="sign">— मानस</div>
-        <div style="margin-top: 20px;">
-          <button type="button" class="btn" onclick="goStep(0)">फिर से शुरू करो</button>
-        </div>
+        <div class="tap-hint" style="text-align:center;">शुरू से देखने के लिए टैप करो</div>
       </section>
     </main>
 
@@ -418,6 +380,7 @@
       const dotsWrap = document.getElementById('dots');
       const confetti = document.getElementById('confetti');
       let current = 0;
+      let busy = false;
 
       function renderDots() {
         dotsWrap.innerHTML = '';
@@ -428,30 +391,12 @@
         });
       }
 
-      function goStep(step) {
+      function showStep(step) {
         pages.forEach((p, idx) => p.classList.toggle('active', idx === step));
         current = step;
         renderDots();
-        if (step === 5) launchConfetti();
+        if (step === 4) launchConfetti();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function openGift() {
-        const box = document.getElementById('giftBox');
-        box.classList.add('open');
-        setTimeout(() => {
-          box.classList.remove('open');
-          goStep(2);
-        }, 750);
-      }
-
-      function openEnvelope() {
-        const env = document.getElementById('envBox');
-        env.classList.add('open');
-        setTimeout(() => {
-          env.classList.remove('open');
-          goStep(4);
-        }, 850);
       }
 
       function launchConfetti() {
@@ -467,6 +412,34 @@
           confetti.appendChild(piece);
         }
       }
+
+      document.body.addEventListener('click', () => {
+        if (busy) return;
+        if (current === 1) {
+          busy = true;
+          const box = document.getElementById('giftBox');
+          box.classList.add('open');
+          setTimeout(() => {
+            box.classList.remove('open');
+            showStep(2);
+            busy = false;
+          }, 700);
+          return;
+        }
+        if (current === 3) {
+          busy = true;
+          const env = document.getElementById('envBox');
+          env.classList.add('open');
+          setTimeout(() => {
+            env.classList.remove('open');
+            showStep(4);
+            busy = false;
+          }, 800);
+          return;
+        }
+        const next = current === pages.length - 1 ? 0 : current + 1;
+        showStep(next);
+      });
 
       renderDots();
     </script>
