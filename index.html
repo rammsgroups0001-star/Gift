@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year 2027 — Meri Pyari Bahan Pratyaksha</title>
+    <style>
+      :root {
+        --bg1: #eef4ff;
+        --bg2: #f8fafc;
+        --ink: #0f172a;
+        --muted: #475569;
+        --accent: #1d4ed8;
+        --accent2: #0284c7;
+        --glass: rgba(255, 255, 255, 0.78);
+        --border: rgba(148, 163, 184, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22), transparent 45%),
+          radial-gradient(circle at 85% 80%, rgba(29, 78, 216, 0.16), transparent 48%),
+          linear-gradient(160deg, var(--bg1), var(--bg2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 14px;
+        overflow-x: hidden;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 540px;
+        background: var(--glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 28px 22px;
+        box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.22);
+        position: relative;
+        z-index: 2;
+        animation: popIn 0.45s ease;
+      }
+
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+        background: rgba(29, 78, 216, 0.1);
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        line-height: 1.2;
+        font-weight: 900;
+        margin-bottom: 10px;
+      }
+
+      .sub {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .code-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      input {
+        flex: 1;
+        padding: 13px 15px;
+        border-radius: 14px;
+        border: 1px solid #cbd5e1;
+        background: rgba(255, 255, 255, 0.92);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+      }
+
+      button {
+        padding: 13px 20px;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.15s ease, opacity 0.15s ease;
+      }
+
+      button:active {
+        transform: scale(0.97);
+      }
+
+      .hint {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .error {
+        color: #b91c1c;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-top: 8px;
+        min-height: 20px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .letter-top {
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+
+      .letter p {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: var(--ink);
+        margin-bottom: 14px;
+      }
+
+      .highlight {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(29, 78, 216, 0.08);
+        border-left: 4px solid var(--accent);
+        font-weight: 800;
+        color: #0f172a;
+        margin: 16px 0;
+      }
+
+      .sign {
+        margin-top: 18px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+
+      .confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .piece {
+        position: absolute;
+        top: -16px;
+        width: 10px;
+        height: 14px;
+        border-radius: 2px;
+        animation: fall linear forwards;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(108vh) rotate(540deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="confetti" id="confetti"></div>
+
+    <!-- Step 1: Gift Code Gate -->
+    <section class="card" id="gate">
+      <span class="badge">NEW YEAR 2027 • SPECIAL GIFT</span>
+      <h1>Pratyaksha, तुम्हारे लिए एक छोटा सा गिफ्ट है</h1>
+      <p class="sub">
+        अंदर का लेटर खोलने के लिए नीचे गिफ्ट कोड डालें और <strong>Open Gift</strong> पर टैप करें।
+      </p>
+
+      <form class="code-box" id="giftForm">
+        <input
+          type="text"
+          id="codeInput"
+          placeholder="GIFT CODE"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Open Gift</button>
+      </form>
+
+      <div class="error" id="errorMsg"></div>
+      <p class="hint">Hint: <strong>DIDI2027</strong></p>
+    </section>
+
+    <!-- Step 2: Letter -->
+    <article class="card letter hidden" id="letterCard">
+      <span class="badge">HAPPY NEW YEAR 2027</span>
+      <div class="letter-top">मेरी प्यारी बहन Pratyaksha,</div>
+
+      <p>
+        Happy New Year 2027! नया साल आ गया है, और सबसे पहले मैंने तुम्हें याद किया।
+      </p>
+      <p>
+        ज़िंदगी में चाहे कितनी भी भीड़ हो, तुम्हारे जैसा सपोर्ट और प्यार हर किसी को नसीब नहीं होता। तुम हमेशा मेरी सबसे बड़ी ताकत और सबसे अच्छी दोस्त रही हो।
+      </p>
+
+      <div class="highlight">
+        2027 में और कुछ हो, सब बदल जाए लेकिन हम ना बदलेंगे — भाई है, बड़ा भाई है, इसीलिए।
+      </div>
+
+      <p>
+        इस नए साल में बस यही दुआ है कि तुम्हारी हर ख्वाहिश पूरी हो, तुम्हारे चेहरे की ये प्यारी मुस्कान कभी कम न हो, और तुम हमेशा खुश और स्वस्थ रहो।
+      </p>
+      <p>
+        लड़ाई-झगड़े तो हम दोनों के बीच चलते रहेंगे, लेकिन एक बात हमेशा पक्की है — तुम्हारे लिए मैं हमेशा खड़ा हूँ।
+      </p>
+
+      <div class="sign">
+        ढेर सारा प्यार और नए साल की बहुत-बहुत शुभकामनाएँ!<br />
+        — तुम्हारा बड़ा भाई, मानस
+      </div>
+    </article>
+
+    <script>
+      const GIFT_CODE = 'DIDI2027';
+      const form = document.getElementById('giftForm');
+      const input = document.getElementById('codeInput');
+      const errorMsg = document.getElementById('errorMsg');
+      const gate = document.getElementById('gate');
+      const letterCard = document.getElementById('letterCard');
+      const confetti = document.getElementById('confetti');
+
+      function launchConfetti() {
+        const colors = ['#1d4ed8', '#0284c7', '#f59e0b', '#ec4899', '#10b981'];
+        for (let i = 0; i < 45; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'piece';
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDuration = 2.4 + Math.random() * 2.2 + 's';
+          piece.style.animationDelay = Math.random() * 0.6 + 's';
+          confetti.appendChild(piece);
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = input.value.trim().toUpperCase();
+        if (entered === GIFT_CODE) {
+          errorMsg.textContent = '';
+          gate.classList.add('hidden');
+          letterCard.classList.remove('hidden');
+          launchConfetti();
+        } else {
+          errorMsg.textContent = 'सही गिफ्ट कोड डालें (Hint: DIDI2027)।';
+        }
+      });
+    </script>
+  </body>
+</html>
