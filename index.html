@@ -3,18 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#05070e" />
-    <title>नया साल 2027 — प्रत्यक्षा</title>
+    <meta name="theme-color" content="#f8dce4" />
+    <title>Happy New Year 2027</title>
     <style>
       :root {
-        --bg: #04050a;
-        --bg2: #0c1020;
-        --card: rgba(15, 20, 36, 0.88);
-        --gold: #f5c96b;
-        --gold-soft: rgba(245, 201, 107, 0.14);
-        --text: #f8fafc;
-        --muted: #cbd5e1;
-        --line: rgba(245, 201, 107, 0.28);
+        --bg1: #ffeef4;
+        --bg2: #f7cfd9;
+        --card: rgba(255, 250, 252, 0.95);
+        --ink: #3b1e2e;
+        --muted: #784f64;
+        --rose: #d94178;
+        --rose-dark: #a62655;
+        --gold: #e4bc6f;
+        --line: rgba(217, 65, 120, 0.22);
       }
 
       * {
@@ -25,116 +26,126 @@
       }
 
       body {
-        min-height: 100vh;
         min-height: 100dvh;
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
-        color: var(--text);
-        background:
-          radial-gradient(circle at 18% 15%, rgba(245, 201, 107, 0.14), transparent 44%),
-          radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.08), transparent 46%),
-          linear-gradient(165deg, var(--bg), var(--bg2));
+        background: radial-gradient(circle at top, var(--bg1) 0%, var(--bg2) 78%);
+        color: var(--ink);
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 20px 16px;
+        padding: 14px;
         overflow-x: hidden;
-        cursor: pointer;
-        user-select: none;
       }
 
-      .stage {
+      .bg-hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .float-heart {
+        position: absolute;
+        bottom: -40px;
+        opacity: 0.45;
+        animation: riseHeart linear infinite;
+      }
+
+      @keyframes riseHeart {
+        0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+        15% { opacity: 0.5; }
+        85% { opacity: 0.45; }
+        100% { transform: translateY(-112vh) scale(1.25) rotate(25deg); opacity: 0; }
+      }
+
+      .burst-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 40;
+      }
+
+      .burst-particle {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        font-size: 20px;
+        will-change: transform, opacity;
+        animation: burstOut 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes burstOut {
+        0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+        100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot)); opacity: 0; }
+      }
+
+      .app {
         width: 100%;
-        max-width: 460px;
+        max-width: 440px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 28px;
+        box-shadow: 0 26px 60px -24px rgba(122, 34, 68, 0.38);
+        overflow: hidden;
         position: relative;
         z-index: 2;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
       }
 
-      .dots {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin-bottom: 18px;
-      }
-
-      .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.18);
-        transition: all 0.35s ease;
-      }
-
-      .dot.active {
-        width: 26px;
-        background: var(--gold);
-        box-shadow: 0 0 12px rgba(245, 201, 107, 0.6);
-      }
-
-      .dot.done {
-        background: rgba(245, 201, 107, 0.5);
-      }
-
-      .page {
+      .screen {
         display: none;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 28px;
-        padding: 32px 24px;
-        text-align: center;
-        box-shadow: 0 30px 75px -26px rgba(0, 0, 0, 0.9);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        padding: 26px 20px 28px;
+        animation: fadeIn 0.45s ease;
       }
 
-      .page.active {
+      .screen.active {
         display: block;
-        animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(22px) scale(0.97);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(14px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
       }
 
-      .eyebrow {
+      .center {
+        text-align: center;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: rgba(217, 65, 120, 0.12);
+        color: var(--rose-dark);
         font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        color: var(--gold);
-        margin-bottom: 14px;
-        opacity: 0.95;
-      }
-
-      h1 {
-        font-size: clamp(1.5rem, 5.2vw, 2rem);
-        line-height: 1.38;
         font-weight: 800;
         margin-bottom: 12px;
       }
 
-      .gold {
-        color: var(--gold);
+      .heading {
+        font-size: 1.48rem;
+        font-weight: 900;
+        color: var(--rose-dark);
+        margin-bottom: 8px;
+        line-height: 1.3;
       }
 
-      p {
+      .sub {
+        font-size: 0.92rem;
         color: var(--muted);
-        font-size: 0.98rem;
-        line-height: 1.82;
-        margin-bottom: 14px;
+        line-height: 1.65;
+        margin-bottom: 16px;
       }
 
-      .tap-hint {
-        margin-top: 22px;
-        font-size: 0.78rem;
-        color: rgba(245, 201, 107, 0.78);
-        letter-spacing: 0.04em;
-        animation: pulse 1.8s ease-in-out infinite;
+      .tap-note {
+        margin-top: 16px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--rose-dark);
+        animation: pulse 1.6s ease-in-out infinite;
       }
 
       @keyframes pulse {
@@ -142,306 +153,428 @@
         50% { opacity: 1; }
       }
 
-      /* Gift Box */
-      .gift-wrap {
-        width: 118px;
-        height: 118px;
-        margin: 22px auto 12px;
-        position: relative;
-        animation: floatBox 2.5s ease-in-out infinite;
+      .lock-icon {
+        font-size: 2.6rem;
+        margin-bottom: 8px;
       }
 
-      @keyframes floatBox {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-9px); }
+      .code-dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 16px 0 18px;
       }
 
-      .gift-lid {
-        position: absolute;
-        top: 14px;
-        left: 6px;
-        right: 6px;
-        height: 28px;
-        border-radius: 8px;
-        background: linear-gradient(135deg, #fde68a, #c88d2c);
-        z-index: 2;
-        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-      }
-
-      .gift-box {
-        position: absolute;
-        bottom: 10px;
-        left: 12px;
-        right: 12px;
-        height: 68px;
-        border-radius: 10px;
-        background: linear-gradient(145deg, #1e293b, #0f172a);
-        border: 2px solid var(--gold);
-      }
-
-      .ribbon {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        width: 14px;
-        transform: translateX(-50%);
-        background: linear-gradient(180deg, #fde68a, #d49b38);
-      }
-
-      .gift-wrap.open .gift-lid {
-        transform: translateY(-54px) rotate(-14deg);
-        opacity: 0;
-      }
-
-      /* Envelope */
-      .env-wrap {
-        width: 156px;
-        height: 106px;
-        margin: 24px auto 12px;
-        position: relative;
-      }
-
-      .env-body {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(145deg, #172033, #0b1120);
-        border: 2px solid var(--gold);
-        border-radius: 12px;
-        overflow: hidden;
-      }
-
-      .env-flap {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
+      .code-box {
+        width: 50px;
         height: 56px;
-        background: linear-gradient(135deg, #27344f, #111827);
-        border-bottom: 2px solid var(--gold);
-        clip-path: polygon(0 0, 100% 0, 50% 100%);
-        transform-origin: top center;
-        transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-        z-index: 3;
+        border-radius: 14px;
+        background: linear-gradient(145deg, var(--rose), var(--rose-dark));
+        color: #fff;
+        font-size: 1.4rem;
+        font-weight: 900;
+        display: grid;
+        place-items: center;
       }
 
-      .env-paper {
-        position: absolute;
-        left: 16px;
-        right: 16px;
-        bottom: 10px;
-        height: 72px;
-        border-radius: 8px;
-        background: var(--gold-soft);
-        border: 1px solid rgba(245, 201, 107, 0.55);
+      .keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        max-width: 264px;
+        margin: 0 auto;
+      }
+
+      .key {
+        height: 56px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        font-size: 1.2rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .key:active {
+        background: var(--rose);
+        color: #fff;
+        transform: scale(0.95);
+      }
+
+      .err {
+        color: var(--rose-dark);
+        font-size: 0.85rem;
+        font-weight: 800;
+        min-height: 22px;
+        margin-top: 12px;
+      }
+
+      .envelope {
+        margin: 16px auto;
+        padding: 34px 18px;
+        border-radius: 22px;
+        background: linear-gradient(160deg, #fffdf9, #f7d2dd);
+        border: 2.5px solid var(--gold);
+        cursor: pointer;
+        box-shadow: 0 18px 34px -18px rgba(122, 34, 68, 0.45);
+      }
+
+      .seal {
+        width: 66px;
+        height: 66px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 1.7rem;
+      }
+
+      .wish-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 14px 0;
+      }
+
+      .wish-card {
+        min-height: 98px;
+        border-radius: 18px;
+        border: 1.5px dashed rgba(217, 65, 120, 0.35);
+        background: #fff;
+        padding: 12px 10px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--gold);
-        font-size: 0.88rem;
-        font-weight: 700;
-        transition: transform 0.75s ease;
-        z-index: 2;
+        text-align: center;
+        font-size: 0.86rem;
+        font-weight: 800;
+        color: var(--rose-dark);
+        cursor: pointer;
       }
 
-      .env-wrap.open .env-flap {
-        transform: rotateX(180deg);
+      .wish-card.opened {
+        border-style: solid;
+        background: #ffe3ee;
+        color: var(--ink);
       }
 
-      .env-wrap.open .env-paper {
-        transform: translateY(-30px);
-      }
-
-      /* Letter */
-      .letter {
+      .letter-box {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        padding: 20px 18px;
+        min-height: 310px;
+        max-height: 58dvh;
+        overflow-y: auto;
+        line-height: 1.9;
+        font-size: 0.98rem;
+        color: var(--ink);
         text-align: left;
       }
 
-      .letter-head {
-        font-size: 1.24rem;
-        font-weight: 800;
-        color: var(--gold);
-        margin-bottom: 14px;
+      .typed-line {
+        margin-bottom: 13px;
       }
 
-      .highlight {
-        margin: 18px 0;
-        padding: 15px 16px;
+      .typed-line.strong {
+        font-weight: 900;
+        color: var(--rose-dark);
+        background: rgba(217, 65, 120, 0.08);
+        padding: 10px 12px;
+        border-left: 4px solid var(--rose);
+        border-radius: 12px;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1.05em;
+        background: var(--rose);
+        vertical-align: text-bottom;
+        margin-left: 2px;
+        animation: blink 0.75s infinite;
+      }
+
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+
+      .next-card {
+        margin-top: 10px;
+        padding: 14px;
         border-radius: 16px;
-        border-left: 4px solid var(--gold);
-        background: var(--gold-soft);
-        color: #fef3c7;
-        font-weight: 700;
-        line-height: 1.78;
-      }
-
-      .sign {
-        margin-top: 18px;
-        text-align: right;
-        color: var(--gold);
+        background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+        color: #fff;
         font-weight: 800;
-        font-size: 1.02rem;
+        font-size: 0.95rem;
+        text-align: center;
+        cursor: pointer;
       }
 
-      .confetti {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 1;
-        overflow: hidden;
-      }
-
-      .piece {
-        position: absolute;
-        top: -16px;
-        width: 8px;
-        height: 14px;
-        border-radius: 2px;
-        animation: fall linear forwards;
-      }
-
-      @keyframes fall {
-        to {
-          transform: translateY(110vh) rotate(560deg);
-          opacity: 0;
-        }
+      .next-card.soft {
+        background: #ffe3ee;
+        color: var(--rose-dark);
       }
     </style>
   </head>
   <body>
-    <div class="confetti" id="confetti"></div>
+    <div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+    <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
 
-    <main class="stage">
-      <div class="dots" id="dots" aria-hidden="true"></div>
-
-      <!-- 1. Start -->
-      <section class="page active">
-        <div class="eyebrow">✨ नया साल 2027</div>
-        <h1><span class="gold">प्रत्यक्षा</span>, एक छोटा सा सरप्राइज़</h1>
-        <p>आगे बढ़ने के लिए स्क्रीन पर कहीं भी बस हल्का सा टैप करो।</p>
-        <div class="tap-hint">स्क्रीन पर टैप करो ✦</div>
-      </section>
-
-      <!-- 2. Gift Box -->
-      <section class="page">
-        <div class="eyebrow">थोड़ा इंतज़ार</div>
-        <h1>इसके अंदर कुछ ख़ास है</h1>
-        <div class="gift-wrap" id="giftBox">
-          <div class="gift-lid"><div class="ribbon"></div></div>
-          <div class="gift-box"><div class="ribbon"></div></div>
+    <main class="app">
+      <!-- 1. Lock Screen -->
+      <section class="screen active center" data-step="0">
+        <div class="lock-icon">💖🔐</div>
+        <div class="heading">नया साल 2027</div>
+        <p class="sub">शुभकामना संदेश खोलने के लिए पासवर्ड डालें।</p>
+        <div class="code-dots">
+          <div class="code-box">•</div>
+          <div class="code-box">•</div>
+          <div class="code-box">•</div>
+          <div class="code-box">•</div>
         </div>
-        <div class="tap-hint">खोलने के लिए टैप करो ✦</div>
+        <div class="keypad" id="keypad"></div>
+        <div class="err" id="lockErr"></div>
       </section>
 
-      <!-- 3. Suspense -->
-      <section class="page">
-        <div class="eyebrow">बस एक पल और</div>
-        <h1>साल बदल रहा है...</h1>
-        <p>दिन बदल रहे हैं, वक़्त बदल रहा है, लेकिन कुछ रिश्ते और बातें हमेशा दिल के सबसे क़रीब रहती हैं।</p>
-        <div class="tap-hint">आगे देखने के लिए टैप करो ✦</div>
+      <!-- 2. Welcome -->
+      <section class="screen center" data-step="1" onclick="goStep(2); fireBurst(32);">
+        <span class="badge">🎉 Happy New Year 2027</span>
+        <div class="heading">नव वर्ष 2027 की<br />हार्दिक शुभकामनाएँ ❤️</div>
+        <p class="sub">
+          यह संदेश सभी परिवारजनों, मित्रों, सहयोगियों और सम्माननीय मार्गदर्शकों के लिए है।
+        </p>
+        <div style="font-size: 3.1rem; margin: 10px 0;">✨🎁💖✨</div>
+        <div class="tap-note">आगे बढ़ने के लिए यहीं टैप करें →</div>
       </section>
 
-      <!-- 4. Envelope -->
-      <section class="page">
-        <div class="eyebrow">एक लेटर</div>
-        <h1>सिर्फ़ तुम्हारे नाम</h1>
-        <div class="env-wrap" id="envBox">
-          <div class="env-flap"></div>
-          <div class="env-body">
-            <div class="env-paper">मेरी प्यारी बहन</div>
-          </div>
+      <!-- 3. Envelope -->
+      <section class="screen center" data-step="2">
+        <span class="badge">📦 New Year Greeting</span>
+        <div class="heading">एक साझा शुभकामना</div>
+        <p class="sub">संदेश खोलने के लिए नीचे टैप करें।</p>
+        <div class="envelope" onclick="openEnvelope()">
+          <div class="seal">💌</div>
+          <div style="font-size: 1.12rem; font-weight: 900; color: var(--ink);">Season's Greetings</div>
+          <div style="font-size: 0.85rem; color: var(--muted); margin-top: 6px;">2027</div>
         </div>
-        <div class="tap-hint">लिफ़ाफ़ा खोलने के लिए टैप करो ✦</div>
+        <div class="tap-note">लिफ़ाफ़े पर टैप करके खोलें ✨</div>
       </section>
 
-      <!-- 5. Full Letter -->
-      <section class="page letter">
-        <div class="eyebrow" style="text-align:center;">✨ हैप्पी न्यू ईयर 2027</div>
-        <div class="letter-head">मेरी प्यारी बहन प्रत्यक्षा,</div>
-        <p>
-          नए साल की दिल से ढेर सारी शुभकामनाएँ। नया साल आ गया है, और सबसे पहले जिसे याद किया, वो तुम ही थीं।
-        </p>
-        <p>
-          ज़िंदगी में कितनी भी भीड़ हो, तुम्हारा साथ और तुम्हारा अपनापन हर किसी को नहीं मिलता। तुम सच में बहुत ख़ास हो।
-        </p>
-        <div class="highlight">
-          2027 में और कुछ हो, सब बदल जाए, लेकिन हम कभी ना बदलेंगे — हमेशा वैसे ही रहेंगे।
+      <!-- 4. 4 Universal Cards -->
+      <section class="screen center" data-step="3">
+        <span class="badge">🌹 4 शुभकामना कार्ड</span>
+        <div class="heading">चारों कार्ड्स पर टैप करें</div>
+        <p class="sub">हर कार्ड में नव वर्ष की एक दुआ है।</p>
+        <div class="wish-grid">
+          <div class="wish-card" data-msg="उत्तम स्वास्थ्य और दीर्घायु की कामना 😊💖" onclick="openWish(this)">कार्ड 1 टैप करें 💗</div>
+          <div class="wish-card" data-msg="हर क्षेत्र में प्रगति और सफलता मिले ✨🌟" onclick="openWish(this)">कार्ड 2 टैप करें 💗</div>
+          <div class="wish-card" data-msg="परिवार में सुख, शांति और समृद्धि रहे 🤝❤️" onclick="openWish(this)">कार्ड 3 टैप करें 💗</div>
+          <div class="wish-card" data-msg="2027 नई ऊर्जा और अवसर लेकर आए 🎀💐" onclick="openWish(this)">कार्ड 4 टैप करें 💗</div>
         </div>
-        <p>
-          मेरी बस यही दुआ है कि आने वाला साल तुम्हारी ज़िंदगी में ढेर सारी खुशियाँ, सुकून और कामयाबी लेकर आए। तुम्हारे चेहरे की ये मुस्कान कभी कम न हो।
+        <div class="next-card" id="wishNext" style="display:none;" onclick="goStep(4); fireBurst(26);">
+          पूरा संदेश पढ़ें →
+        </div>
+      </section>
+
+      <!-- 5. Universal Typewriter Letter -->
+      <section class="screen" data-step="4">
+        <div class="center">
+          <span class="badge">💌 नव वर्ष संदेश</span>
+          <div class="heading">शुभकामनाएँ 2027</div>
+        </div>
+        <div class="letter-box" id="letterBox"></div>
+        <div class="next-card" onclick="startTypewriter(); fireBurst(18);">
+          फिर से पढ़ें ✨
+        </div>
+        <div class="next-card soft" onclick="goStep(5); fireBurst(40);">
+          आख़िरी स्क्रीन →
+        </div>
+      </section>
+
+      <!-- 6. Finale -->
+      <section class="screen center" data-step="5" onclick="fireBurst(38)">
+        <span class="badge">🎆 2027</span>
+        <div style="font-size: 3.6rem; margin: 8px 0;">💖🎆🌹🎉</div>
+        <div class="heading">Happy New Year 2027</div>
+        <p class="sub">
+          आप सभी के लिए यह वर्ष मंगलमय, सुरक्षित और सफल हो।
         </p>
-        <div class="sign">— मानस</div>
-        <div class="tap-hint" style="text-align:center;">शुरू से देखने के लिए टैप करो</div>
+        <div class="tap-note">स्क्रीन पर टैप करके और फ़टाके देखें 🎆💖</div>
       </section>
     </main>
 
     <script>
-      const pages = Array.from(document.querySelectorAll('.page'));
-      const dotsWrap = document.getElementById('dots');
-      const confetti = document.getElementById('confetti');
-      let current = 0;
-      let busy = false;
+      const PASSCODE = '2027';
 
-      function renderDots() {
-        dotsWrap.innerHTML = '';
-        pages.forEach((_, idx) => {
-          const d = document.createElement('span');
-          d.className = 'dot' + (idx === current ? ' active' : idx < current ? ' done' : '');
-          dotsWrap.appendChild(d);
-        });
+      const LETTER_LINES = [
+        { text: 'नव वर्ष 2027 की हार्दिक शुभकामनाएँ। ❤️', strong: false },
+        { text: 'यह शुभकामना किसी एक व्यक्ति के लिए नहीं, बल्कि सभी अपनों, परिवारजनों, मित्रों, सहयोगियों और मार्गदर्शकों के लिए है।', strong: false },
+        { text: 'ईश्वर से प्रार्थना है कि सभी स्वस्थ रहें, सुरक्षित रहें और जीवन के हर कदम पर आगे बढ़ें।', strong: false },
+        { text: '2027 में हर घर में सुख, शांति, सद्भाव और नई उपलब्धियों का वास हो। 💖', strong: true },
+        { text: 'आपके विश्वास, मार्गदर्शन और साथ के लिए आभार। नया साल मुबारक हो! ✨', strong: false },
+      ];
+
+      let pin = '';
+      let current = 0;
+      let openedWishes = 0;
+      let typingTimer = null;
+
+      const screens = [...document.querySelectorAll('.screen')];
+      const boxes = [...document.querySelectorAll('.code-box')];
+      const lockErr = document.getElementById('lockErr');
+      const keypad = document.getElementById('keypad');
+      const letterBox = document.getElementById('letterBox');
+      const burstLayer = document.getElementById('burstLayer');
+      const bgHearts = document.getElementById('bgHearts');
+
+      function initBgHearts() {
+        const icons = ['💖', '💗', '💕', '✨', '🌹'];
+        for (let i = 0; i < 18; i++) {
+          const h = document.createElement('span');
+          h.className = 'float-heart';
+          h.textContent = icons[i % icons.length];
+          h.style.left = Math.random() * 100 + 'vw';
+          h.style.fontSize = 14 + Math.random() * 14 + 'px';
+          h.style.animationDuration = 9 + Math.random() * 10 + 's';
+          h.style.animationDelay = Math.random() * 10 + 's';
+          bgHearts.appendChild(h);
+        }
       }
 
-      function showStep(step) {
-        pages.forEach((p, idx) => p.classList.toggle('active', idx === step));
-        current = step;
-        renderDots();
-        if (step === 4) launchConfetti();
+      function fireBurst(count = 28) {
+        const icons = ['💖', '💗', '✨', '🎆', '🎉', '🌹', '❤️'];
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('span');
+          p.className = 'burst-particle';
+          p.textContent = icons[i % icons.length];
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 90 + Math.random() * 210;
+          p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+          p.style.setProperty('--rot', (Math.random() * 140 - 70) + 'deg');
+          burstLayer.appendChild(p);
+          setTimeout(() => p.remove(), 1500);
+        }
+      }
+
+      function goStep(index) {
+        current = index;
+        screens.forEach((s, i) => s.classList.toggle('active', i === current));
+        if (current === 4) startTypewriter();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function launchConfetti() {
-        confetti.innerHTML = '';
-        const colors = ['#f5c96b', '#fde68a', '#38bdf8', '#fb7185', '#ffffff'];
-        for (let i = 0; i < 48; i++) {
-          const piece = document.createElement('span');
-          piece.className = 'piece';
-          piece.style.left = Math.random() * 100 + 'vw';
-          piece.style.background = colors[i % colors.length];
-          piece.style.animationDuration = 2.6 + Math.random() * 2.4 + 's';
-          piece.style.animationDelay = Math.random() * 0.7 + 's';
-          confetti.appendChild(piece);
+      function renderPin() {
+        boxes.forEach((b, i) => {
+          b.textContent = pin[i] ? pin[i] : '•';
+        });
+      }
+
+      function pressKey(val) {
+        lockErr.textContent = '';
+        if (val === 'C') {
+          pin = '';
+          renderPin();
+          return;
+        }
+        if (pin.length >= 4) return;
+        pin += val;
+        renderPin();
+        if (pin.length === 4) {
+          if (pin === PASSCODE) {
+            fireBurst(42);
+            setTimeout(() => goStep(1), 320);
+          } else {
+            lockErr.textContent = 'गलत पासवर्ड है 😅 फिर से डालें।';
+            setTimeout(() => {
+              pin = '';
+              renderPin();
+            }, 550);
+          }
         }
       }
 
-      document.body.addEventListener('click', () => {
-        if (busy) return;
-        if (current === 1) {
-          busy = true;
-          const box = document.getElementById('giftBox');
-          box.classList.add('open');
-          setTimeout(() => {
-            box.classList.remove('open');
-            showStep(2);
-            busy = false;
-          }, 700);
-          return;
-        }
-        if (current === 3) {
-          busy = true;
-          const env = document.getElementById('envBox');
-          env.classList.add('open');
-          setTimeout(() => {
-            env.classList.remove('open');
-            showStep(4);
-            busy = false;
-          }, 800);
-          return;
-        }
-        const next = current === pages.length - 1 ? 0 : current + 1;
-        showStep(next);
+      ['1','2','3','4','5','6','7','8','9','C','0','✓'].forEach((k) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'key';
+        btn.textContent = k;
+        btn.onclick = () => {
+          if (k === '✓') {
+            if (pin === PASSCODE) {
+              fireBurst(42);
+              goStep(1);
+            } else {
+              lockErr.textContent = 'गलत पासवर्ड है 😅 फिर से डालें।';
+            }
+          } else {
+            pressKey(k);
+          }
+        };
+        keypad.appendChild(btn);
       });
 
-      renderDots();
+      function openEnvelope() {
+        fireBurst(30);
+        setTimeout(() => goStep(3), 260);
+      }
+
+      function openWish(el) {
+        if (!el.classList.contains('opened')) {
+          el.classList.add('opened');
+          el.textContent = el.dataset.msg;
+          openedWishes += 1;
+          fireBurst(14);
+          if (openedWishes >= 4) {
+            document.getElementById('wishNext').style.display = 'block';
+          }
+        }
+      }
+
+      function startTypewriter() {
+        clearTimeout(typingTimer);
+        letterBox.innerHTML = '';
+        let lineIdx = 0;
+        let charIdx = 0;
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+
+        function typeNext() {
+          if (lineIdx >= LETTER_LINES.length) {
+            cursor.remove();
+            return;
+          }
+          const item = LETTER_LINES[lineIdx];
+          let p = letterBox.querySelector(`[data-line="${lineIdx}"]`);
+          if (!p) {
+            p = document.createElement('div');
+            p.className = 'typed-line' + (item.strong ? ' strong' : '');
+            p.dataset.line = String(lineIdx);
+            letterBox.appendChild(p);
+          }
+          charIdx += 1;
+          p.textContent = item.text.slice(0, charIdx);
+          p.appendChild(cursor);
+          letterBox.scrollTop = letterBox.scrollHeight;
+
+          if (charIdx < item.text.length) {
+            typingTimer = setTimeout(typeNext, 32);
+          } else {
+            lineIdx += 1;
+            charIdx = 0;
+            typingTimer = setTimeout(typeNext, 380);
+          }
+        }
+        typeNext();
+      }
+
+      initBgHearts();
     </script>
   </body>
 </html>
+
